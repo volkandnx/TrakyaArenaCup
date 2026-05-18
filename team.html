@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Takım — Tastan Ligi</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="team">
+
+  <nav class="nav">
+    <a href="index.html" class="nav__brand">
+      <span class="nav__brand-icon">⚽</span>
+      Tastan Ligi
+    </a>
+    <button class="nav__hamburger" aria-label="Menüyü aç" aria-expanded="false">
+      <span class="nav__bar"></span>
+      <span class="nav__bar"></span>
+      <span class="nav__bar"></span>
+    </button>
+    <ul class="nav__links">
+      <li><a href="index.html"         class="nav__link">Sıralama</a></li>
+      <li><a href="matches.html"       class="nav__link">Maçlar</a></li>
+      <li><a href="teams.html"         class="nav__link">Takımlar</a></li>
+      <li><a href="announcements.html" class="nav__link">Duyurular</a></li>
+      <li><a href="contact.html"       class="nav__link">İletişim</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-container">
+    <div class="back-bar">
+      <button class="back-btn" onclick="history.back()">&#8592; Geri</button>
+    </div>
+
+    <div class="team-header" id="team-header">
+      <span class="team-header__badge" id="team-badge"></span>
+      <div class="team-header__name"   id="team-name"></div>
+      <div class="team-header__meta"   id="team-meta"></div>
+    </div>
+
+    <div class="team-stats">
+      <div class="stat-box">
+        <div class="stat-box__value" id="stat-pts">—</div>
+        <div class="stat-box__label">Puan</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box__value" id="stat-played">—</div>
+        <div class="stat-box__label">Oynadı</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box__value" id="stat-wins">—</div>
+        <div class="stat-box__label">Galibiyet</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box__value" id="stat-draws">—</div>
+        <div class="stat-box__label">Beraberlik</div>
+      </div>
+    </div>
+
+    <div class="section-block" style="margin-bottom:var(--space-lg)">
+      <div class="section-title">Kadro</div>
+      <div id="roster-list"></div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-title">Maç Geçmişi</div>
+      <div id="history-list"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__brand">⚽ Tastan Ligi</div>
+        <p class="footer__address">
+          Tastan Spor Kompleksi<br>
+          Tastan Mahallesi, Spor Caddesi No:1, İstanbul<br>
+          <a href="tel:+905551234567">+90 555 123 45 67</a>
+        </p>
+      </div>
+      <div>
+        <div class="footer__links-title">Hızlı Bağlantılar</div>
+        <nav class="footer__nav">
+          <a href="index.html">Puan Durumu</a>
+          <a href="matches.html">Maçlar</a>
+          <a href="teams.html">Takımlar</a>
+          <a href="announcements.html">Duyurular</a>
+          <a href="contact.html">İletişim</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span id="year"></span> Tastan Halisaha Ligi. Tüm hakları saklıdır.</span>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="data/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/team.js"></script>
+</body>
+</html>

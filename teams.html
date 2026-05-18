@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Takımlar — Tastan Ligi</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="teams">
+
+  <nav class="nav">
+    <a href="index.html" class="nav__brand">
+      <span class="nav__brand-icon">⚽</span>
+      Tastan Ligi
+    </a>
+    <button class="nav__hamburger" aria-label="Menüyü aç" aria-expanded="false">
+      <span class="nav__bar"></span>
+      <span class="nav__bar"></span>
+      <span class="nav__bar"></span>
+    </button>
+    <ul class="nav__links">
+      <li><a href="index.html"         class="nav__link">Sıralama</a></li>
+      <li><a href="matches.html"       class="nav__link">Maçlar</a></li>
+      <li><a href="teams.html"         class="nav__link">Takımlar</a></li>
+      <li><a href="announcements.html" class="nav__link">Duyurular</a></li>
+      <li><a href="contact.html"       class="nav__link">İletişim</a></li>
+    </ul>
+  </nav>
+
+  <div class="sponsor-band" id="sponsor-band">
+    <div class="sponsor-band__track" id="sponsor-track"></div>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-hero__inner">
+      <span class="page-hero__eyebrow">2025/26 Sezonu</span>
+      <h1>Takımlar</h1>
+      <p class="page-hero__sub">Kadro ve istatistikleri görüntülemek için bir takıma tıklayın</p>
+    </div>
+  </div>
+
+  <main class="page-container">
+    <div class="teams-grid" id="teams-grid">
+      <!-- js/teams.js tarafından oluşturulur -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <div class="footer__brand">⚽ Tastan Ligi</div>
+        <p class="footer__address">
+          Tastan Spor Kompleksi<br>
+          Tastan Mahallesi, Spor Caddesi No:1, İstanbul<br>
+          <a href="tel:+905551234567">+90 555 123 45 67</a>
+        </p>
+      </div>
+      <div>
+        <div class="footer__links-title">Hızlı Bağlantılar</div>
+        <nav class="footer__nav">
+          <a href="index.html">Puan Durumu</a>
+          <a href="matches.html">Maçlar</a>
+          <a href="teams.html">Takımlar</a>
+          <a href="announcements.html">Duyurular</a>
+          <a href="contact.html">İletişim</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span id="year"></span> Tastan Halisaha Ligi. Tüm hakları saklıdır.</span>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="data/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/teams.js"></script>
+</body>
+</html>

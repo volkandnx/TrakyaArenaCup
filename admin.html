@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetim — Tastan Ligi</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="admin">
+
+  <nav class="nav">
+    <a href="index.html" class="nav__brand">
+      <span class="nav__brand-icon">⚽</span>
+      Tastan Ligi
+    </a>
+    <button class="nav__hamburger" aria-label="Menüyü aç" aria-expanded="false">
+      <span class="nav__bar"></span>
+      <span class="nav__bar"></span>
+      <span class="nav__bar"></span>
+    </button>
+    <ul class="nav__links">
+      <li><a href="index.html"         class="nav__link">Sıralama</a></li>
+      <li><a href="matches.html"       class="nav__link">Maçlar</a></li>
+      <li><a href="teams.html"         class="nav__link">Takımlar</a></li>
+      <li><a href="announcements.html" class="nav__link">Duyurular</a></li>
+      <li><a href="contact.html"       class="nav__link">İletişim</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Şifre Ekranı ── -->
+  <div class="auth-gate" id="auth-gate">
+    <div class="auth-card">
+      <span class="auth-card__icon">🔒</span>
+      <h1 class="auth-card__title">Yönetim Paneli</h1>
+      <p class="auth-card__sub">Devam etmek için yönetici şifresini girin</p>
+      <form id="auth-form">
+        <div class="form-group">
+          <label class="form-label" for="auth-password">Şifre</label>
+          <input
+            class="form-control"
+            type="password"
+            id="auth-password"
+            placeholder="Şifrenizi girin"
+            autocomplete="current-password"
+            required
+          >
+          <div class="form-error" id="auth-error"></div>
+        </div>
+        <button type="submit" class="btn btn--primary" style="width:100%;margin-top:var(--space-sm)">
+          Giriş Yap
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Yönetim Paneli ── -->
+  <div id="admin-panel" style="display:none">
+    <main class="page-container">
+
+      <div class="admin-header">
+        <div>
+          <div class="page-hero__eyebrow" style="text-align:left;display:block;margin-bottom:4px">Kontrol Paneli</div>
+          <h1>Yönetim</h1>
+        </div>
+        <div class="admin-header-actions">
+          <button class="btn btn--ghost btn--sm" id="export-btn">JSON Dışa Aktar</button>
+          <button class="admin-logout" id="logout-btn">Çıkış Yap</button>
+        </div>
+      </div>
+
+      <!-- Sekme Çubuğu -->
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn tab-btn--active" data-tab="teams"         role="tab">Takımlar</button>
+        <button class="tab-btn"                 data-tab="players"       role="tab">Oyuncular</button>
+        <button class="tab-btn"                 data-tab="matches"       role="tab">Maçlar</button>
+        <button class="tab-btn"                 data-tab="sponsors"      role="tab">Sponsorlar</button>
+        <button class="tab-btn"                 data-tab="announcements" role="tab">Duyurular</button>
+      </div>
+
+      <!-- ── Takımlar Sekmesi ── -->
+      <div class="tab-pane tab-pane--active" id="tab-teams" role="tabpanel">
+        <div class="card list-card">
+          <div class="list-header">Kayıtlı Takımlar</div>
+          <div id="teams-list"></div>
+        </div>
+
+        <div class="card add-form-card">
+          <div class="section-title">Yeni Takım Ekle</div>
+          <div style="padding:var(--space-md)">
+            <form id="add-team-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-team-name">Kulüp Adı</label>
+                  <input class="form-control" type="text" id="new-team-name" placeholder="örn. Riverside FK" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-team-short">Kısaltma</label>
+                  <input class="form-control" type="text" id="new-team-short" placeholder="RFK" maxlength="4" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-team-badge">Rozet (emoji)</label>
+                  <input class="form-control" type="text" id="new-team-badge" placeholder="⚽" value="⚽">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-team-founded">Kuruluş Yılı</label>
+                  <input class="form-control" type="number" id="new-team-founded" placeholder="2024" min="1800" max="2099">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-team-color">Kulüp Rengi</label>
+                <input class="form-control" type="color" id="new-team-color" value="#1a7c2e" style="height:44px;padding:4px 8px">
+              </div>
+              <button type="submit" class="btn btn--primary" style="width:100%">Takımı Kaydet</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Oyuncular Sekmesi ── -->
+      <div class="tab-pane" id="tab-players" role="tabpanel">
+        <div class="form-group">
+          <label class="form-label" for="player-team-filter">Kulübe Göre Filtrele</label>
+          <select class="form-control" id="player-team-filter">
+            <option value="">Tüm Kulüpler</option>
+          </select>
+        </div>
+
+        <div class="card list-card">
+          <div class="list-header">Kayıtlı Oyuncular</div>
+          <div id="players-list"></div>
+        </div>
+
+        <div class="card add-form-card">
+          <div class="section-title">Yeni Oyuncu Ekle</div>
+          <div style="padding:var(--space-md)">
+            <form id="add-player-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-player-name">Ad Soyad</label>
+                  <input class="form-control" type="text" id="new-player-name" placeholder="örn. Ali Veli" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-player-team">Kulüp</label>
+                  <select class="form-control" id="new-player-team" required>
+                    <option value="">Kulüp seçin…</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-player-pos">Mevki</label>
+                  <select class="form-control" id="new-player-pos" required>
+                    <option value="GK">KAL — Kaleci</option>
+                    <option value="DEF">DEF — Defans</option>
+                    <option value="MID">ORT — Orta Saha</option>
+                    <option value="FWD">FWD — Forvet</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-player-num">Forma No.</label>
+                  <input class="form-control" type="number" id="new-player-num" placeholder="9" min="1" max="99" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-player-goals">Gol</label>
+                  <input class="form-control" type="number" id="new-player-goals" value="0" min="0">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-player-assists">Asist</label>
+                  <input class="form-control" type="number" id="new-player-assists" value="0" min="0">
+                </div>
+              </div>
+              <button type="submit" class="btn btn--primary" style="width:100%">Oyuncuyu Kaydet</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Maçlar Sekmesi ── -->
+      <div class="tab-pane" id="tab-matches" role="tabpanel">
+        <div class="card list-card">
+          <div class="list-header">Tüm Maçlar</div>
+          <div id="matches-list"></div>
+        </div>
+
+        <div class="card add-form-card">
+          <div class="section-title">Yeni Maç Ekle</div>
+          <div style="padding:var(--space-md)">
+            <form id="add-match-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-match-home">Ev Sahibi</label>
+                  <select class="form-control" id="new-match-home" required>
+                    <option value="">Kulüp seçin…</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-match-away">Deplasman</label>
+                  <select class="form-control" id="new-match-away" required>
+                    <option value="">Kulüp seçin…</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-match-date">Tarih</label>
+                  <input class="form-control" type="date" id="new-match-date" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-match-round">Hafta / Tur</label>
+                  <input class="form-control" type="text" id="new-match-round" placeholder="örn. 3. Hafta">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-match-status">Durum</label>
+                <select class="form-control" id="new-match-status">
+                  <option value="scheduled">Planlandı</option>
+                  <option value="played">Oynandı</option>
+                </select>
+              </div>
+              <div class="score-inputs" id="new-match-score-row" style="display:none">
+                <div class="form-group">
+                  <label class="form-label" for="new-match-hs">Ev Sahibi</label>
+                  <input class="form-control" type="number" id="new-match-hs" value="0" min="0">
+                </div>
+                <div class="score-sep-label">–</div>
+                <div class="form-group">
+                  <label class="form-label" for="new-match-as">Deplasman</label>
+                  <input class="form-control" type="number" id="new-match-as" value="0" min="0">
+                </div>
+              </div>
+              <button type="submit" class="btn btn--primary" style="width:100%;margin-top:var(--space-sm)">Maç Ekle</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Sponsorlar Sekmesi ── -->
+      <div class="tab-pane" id="tab-sponsors" role="tabpanel">
+        <div class="card list-card">
+          <div class="list-header">Kayıtlı Sponsorlar</div>
+          <div id="sponsors-list"></div>
+        </div>
+
+        <div class="card add-form-card">
+          <div class="section-title">Yeni Sponsor Ekle</div>
+          <div style="padding:var(--space-md)">
+            <form id="add-sponsor-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-sponsor-name">Sponsor Adı</label>
+                  <input class="form-control" type="text" id="new-sponsor-name" placeholder="örn. Koç Kuyum" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-sponsor-logo">Logo (emoji)</label>
+                  <input class="form-control" type="text" id="new-sponsor-logo" placeholder="💍" value="⭐">
+                </div>
+              </div>
+              <button type="submit" class="btn btn--primary" style="width:100%">Sponsor Ekle</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Duyurular Sekmesi ── -->
+      <div class="tab-pane" id="tab-announcements" role="tabpanel">
+        <div class="card list-card">
+          <div class="list-header">Kayıtlı Duyurular</div>
+          <div id="announcements-admin-list"></div>
+        </div>
+
+        <div class="card add-form-card">
+          <div class="section-title">Yeni Duyuru Ekle</div>
+          <div style="padding:var(--space-md)">
+            <form id="add-announcement-form">
+              <div class="form-group">
+                <label class="form-label" for="new-an-title">Başlık</label>
+                <input class="form-control" type="text" id="new-an-title" placeholder="Duyuru başlığı" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-an-content">İçerik</label>
+                <textarea class="form-control" id="new-an-content" rows="4" placeholder="Duyuru metni…" required style="resize:vertical"></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-an-date">Tarih</label>
+                  <input class="form-control" type="date" id="new-an-date" required>
+                </div>
+                <div class="form-group" style="display:flex;align-items:center;gap:8px;padding-top:24px">
+                  <input type="checkbox" id="new-an-pinned" style="width:18px;height:18px;accent-color:var(--color-green)">
+                  <label for="new-an-pinned" style="font-size:var(--text-sm);font-weight:600;color:var(--color-text-mid);cursor:pointer">Sabitle</label>
+                </div>
+              </div>
+              <button type="submit" class="btn btn--primary" style="width:100%">Duyuru Ekle</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Tehlikeli Bölge ── -->
+      <div class="danger-zone">
+        <h3>Tehlikeli Bölge</h3>
+        <p>Tüm lig verilerini kalıcı olarak fabrika ayarlarına sıfırlar. Bu işlem geri alınamaz.</p>
+        <button class="btn btn--danger btn--sm" id="reset-btn">Tüm Verileri Sıfırla</button>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      <div class="footer__bottom" style="max-width:860px;margin:0 auto;padding:var(--space-md)">
+        <span>&copy; <span id="year"></span> Tastan Halisaha Ligi — Yönetim Paneli</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="data/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
